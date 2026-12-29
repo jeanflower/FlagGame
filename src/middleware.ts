@@ -61,18 +61,19 @@ export function middleware(req: NextRequest, ev: NextFetchEvent) {
 
   // Setting request headers
   requestHeaders.set('x-nonce', nonce);
-  requestHeaders.set(
-    'Content-Security-Policy',
-    // Replace newline characters and spaces
-    cspHeader.replace(/\s{2,}/g, ' ').trim()
-  );
+  // Replace newline characters and spaces
+  const csp = cspHeader.replace(/\s{2,}/g, ' ').trim();
+  requestHeaders.set('Content-Security-Policy', csp);
 
-  return NextResponse.next({
-    headers: requestHeaders,
+  const response = NextResponse.next({
     request: {
       headers: requestHeaders,
     },
   });
+  // Only send the policy to the browser; the request headers must not be
+  // copied into the response.
+  response.headers.set('Content-Security-Policy', csp);
+  return response;
 }
 
 export const config = {
