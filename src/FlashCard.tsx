@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import { generateDisplayData } from './displayData';
 import { generateRandomSelection } from './random';
+import { preloadImages } from './preload';
 import Image from 'next/image';
 import { Button, Card } from 'react-bootstrap';
 import { gameTypes } from './App';
@@ -158,11 +159,20 @@ export class FlashCardGame extends Component<FlashCardProps, FlashCardGameState>
     this.getNewGame();
   }
 
+  private stopPreloading = () => {};
+
   componentDidMount(){
     console.log("Did mount called in IdentifyAll");
     this.setState({
-        isMounted: true,
+      isMounted: true,
+    }, () => {
+      const { tileWidth } = generateDisplayData([0], this.props.gameType);
+      this.stopPreloading = preloadImages(this.props.images, tileWidth);
     });
+  }
+
+  componentWillUnmount(){
+    this.stopPreloading();
   }
 
   render(){

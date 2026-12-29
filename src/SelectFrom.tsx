@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import { generateDisplayData } from './displayData';
 import { generateRandomSelection } from './random';
+import { preloadImages } from './preload';
 import Image from 'next/image';
 import { gameTypes } from './App';
 
@@ -88,11 +89,20 @@ export class SelectFromGame extends Component<SelectFromProps, SelectFromState> 
     }
   }
 
+  private stopPreloading = () => {};
+
   componentDidMount(){
     console.log("Did mount called in SelectFrom");
     this.setState({
       isMounted: true,
+    }, () => {
+      const { tileWidth } = generateDisplayData(this.state.indicesToShow, this.props.gameType);
+      this.stopPreloading = preloadImages(this.props.images, tileWidth);
     });
+  }
+
+  componentWillUnmount(){
+    this.stopPreloading();
   }
   
   render(){
