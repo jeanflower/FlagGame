@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 
-type ClientOnlyProps = { children: JSX.Element };
+type ClientOnlyProps = { children: ReactNode };
 const ClientOnly = (props: ClientOnlyProps) => {
   const { children } = props;
 

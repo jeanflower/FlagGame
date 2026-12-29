@@ -1,12 +1,12 @@
-import { NextFetchEvent, NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
-// https://nextjs.org/docs/app/building-your-application/routing/middleware
+// https://nextjs.org/docs/app/api-reference/file-conventions/proxy
 // https://github.com/vercel/next.js/tree/canary/examples/with-strict-csp
 // https://stripe.com/docs/security/guide#content-security-policy
 
 type Environment = 'production' | 'development' | 'other';
-export function middleware(req: NextRequest, ev: NextFetchEvent) {
-  // console.log('in middleware');
+export function proxy(req: NextRequest) {
+  // console.log('in proxy');
   const currentEnv = process.env.NODE_ENV as Environment;
   // console.log(`currentEnv = ${currentEnv}`);
   // console.log(`req.headers.get("x-forwarded-proto") = ${req.headers.get("x-forwarded-proto")}`);
