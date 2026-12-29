@@ -2,7 +2,7 @@
 
 Inspired by the not-always-supported [Flags Fun](https://apps.apple.com/us/app/flags-fun-free/id318095646/) app. 
 
-Heroku URL is, for example, https://flags-and-more-ee0e3d453aed.herokuapp.com/FlagGame?mode=flashCard or https://flags-and-more-ee0e3d453aed.herokuapp.com/BSLVideoGame?mode=flashCard 
+The live site is https://walk.jaf-apps.co.uk, for example https://walk.jaf-apps.co.uk/FlagGame?mode=flashCard or https://walk.jaf-apps.co.uk/BSLVideoGame?mode=flashCard. The walk map is at https://walk.jaf-apps.co.uk/walk
 
 ## Available Scripts
 
@@ -18,7 +18,6 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
 
-### `git push -f heroku main`
-Pushes to heroku.
+## Deployment
 
-
+The site is hosted on Google Cloud. To deploy to Cloud Run, manually run the "Deploy to Cloud Run" workflow from the Actions tab on GitHub.
